@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Dhiraj Properties</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configure Tailwind & Inter Font -->
+    <style type="text/tailwindcss">
+        @layer base {
+            html {
+                font-family: 'Inter', sans-serif;
+            }
+        }
+    </style>
+    <!-- <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-white font-sans">
+
+        <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-white flex items-center justify-center z-[9999]">
+    <div class="flex flex-col items-center space-y-4">
+        <!-- Spinner -->
+        <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-gray-700 font-medium text-lg">Loading...</p>
+    </div>
+    </div>
+
+
+
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/100 backdrop-blur-md shadow-sm sticky top-0 z-50" data-aos="fade-down" data-aos-duration="800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="../index.html" class="flex-shrink-0 flex items-center">
+                    <img src="../assets/img/logo.svg" alt="DPL" class="h-10 w-auto">
+                    <span class="text-2xl font-bold text-blue-900">Dhiraj Properties</span>
+                </a>                
+                <!-- Desktop Navigation (Updated to hash links) -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="../index.html#services" class="flex-shrink-0 flex items-center text-blue-600 hover:text-blue-800 transition">
+                        <svg class="w-5 h-5 mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                        <span class="font-semibold">Back to Services</span>
+                    </a>
+                    <button onclick="openTourModal()"
+                        class="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-pink-600 hover:bg-pink-700 transition-shadow shadow-md">
+                        Start Your Search
+                    </button>
+                    
+                </div>                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <span class="sr-only">Open main menu</span>
+                        <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>        
+        <!-- Mobile Menu (Dropdown - Updated to hash links) -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">           
+                <a href="../index.html#services" class="flex-shrink-0 flex rounded-md items-center text-white bg-blue-600 hover:bg-blue-700 mt-2 transition px-3 py-2">
+                        <svg class="w-5 h-5 mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                        <span class="font-semibold">Back to Services</span>
+                    </a>
+                <button onclick="openTourModal()"
+                    class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-pink-600 hover:bg-pink-700 transition-shadow shadow-md mt-2">
+                    Start Your Search
+                </button> 
+                
+            </div>
+            
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section for Services -->
+        <section class="relative bg-gray-800 py-24 sm:py-32 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <!-- SVG Illustration as background -->
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 1200 600"
+                    width="100%"
+                    height="auto"
+                    class="opacity-20"
+                >
+                    <defs>
+                        <linearGradient id="grad" x1="0" x2="1" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#06B6D4" />
+                            <stop offset="100%" stop-color="#7C3AED" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Modern city + service concept -->
+                    <rect width="1200" height="600" fill="#1f2937" />
+                    <circle cx="600" cy="300" r="220" fill="url(#grad)" opacity="0.15" />
+                    <rect x="200" y="300" width="140" height="220" rx="10" fill="url(#grad)" opacity="0.3" />
+                    <rect x="380" y="250" width="120" height="270" rx="10" fill="url(#grad)" opacity="0.35" />
+                    <rect x="540" y="200" width="160" height="320" rx="10" fill="url(#grad)" opacity="0.4" />
+                    <rect x="740" y="260" width="120" height="260" rx="10" fill="url(#grad)" opacity="0.35" />
+                    <rect x="900" y="310" width="140" height="210" rx="10" fill="url(#grad)" opacity="0.3" />
+                    <path d="M100 520 L1100 520" stroke="#ffffff33" stroke-width="2" />
+                    <circle cx="600" cy="150" r="40" fill="url(#grad)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-down" data-aos-duration="1000">
+                <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight">
+                    Our Services
+                </h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto">
+                    We provide expert guidance and personalized service for all your real estate needs — whether you're buying, selling, or investing.
+                </p>
+            </div>
+        </section>
+
+        <!-- Core Property Dealing Services -->
+        <section class="py-24 sm:py-32 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Content -->
+            <div data-aos="fade-right">
+                <span class="inline-block px-3 py-1 text-sm font-semibold text-indigo-800 bg-indigo-100 rounded-full mb-4">Core Services</span>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Complete Property Dealing Solutions</h2>
+                <p class="mt-6 text-lg text-gray-600">
+                Whether you're buying, selling, or renting — we handle every transaction with transparency and expertise. From market insights to final documentation, our team ensures a seamless property experience.
+                </p>
+                <ul class="mt-8 space-y-4">
+                <li class="flex items-start">
+                    <svg class="w-6 h-6 text-indigo-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <p class="ml-3 text-gray-600">Buying & Selling Assistance for residential, commercial, and agricultural properties.</p>
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-6 h-6 text-indigo-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <p class="ml-3 text-gray-600">Property Rental & Leasing with tenant verification and rent management.</p>
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-6 h-6 text-indigo-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <p class="ml-3 text-gray-600">Accurate Property Valuation for buyers, sellers, and investors.</p>
+                </li>
+                </ul>
+            </div>
+            <!-- Image -->
+            <div data-aos="fade-left">
+                <img src="https://www.sdarcc.gov/content/arcc/home/divisions/recorder-clerk/legal-document-assistant/_jcr_content/root/container-top/container/image.coreimg.100.1200.jpeg/1697044865141/shutterstock-1739457725.jpeg" alt="Property Dealing" class="rounded-lg shadow-xl w-full object-cover">
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Legal & Documentation -->
+        <section class="py-24 sm:py-32 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Image -->
+            <div class="order-last lg:order-first" data-aos="fade-right">
+                <img src="https://albtriallawyers.com/wp-content/uploads/2025/03/shutterstock_2505555859.jpg" alt="Legal Documentation" class="rounded-lg shadow-xl w-full object-cover">
+            </div>
+            <!-- Content -->
+            <div class="order-first lg:order-last" data-aos="fade-left">
+                <span class="inline-block px-3 py-1 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full mb-4">Legal Support</span>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Legal & Documentation Assistance</h2>
+                <p class="mt-6 text-lg text-gray-600">
+                We simplify the complex world of property paperwork — ensuring every transaction is legally sound and stress-free.
+                </p>
+                <ul class="mt-8 space-y-4 text-gray-600">
+                <li>✔️ Property registration and liaison with sub-registrar office.</li>
+                <li>✔️ Title verification, due diligence, and legal consulting.</li>
+                <li>✔️ Sale deed, lease deed, power of attorney documentation.</li>
+                <li>✔️ Mutation and property transfer services.</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Project Marketing -->
+        <section class="py-24 sm:py-32 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <span class="inline-block px-3 py-1 text-sm font-semibold text-pink-800 bg-pink-100 rounded-full mb-4">For Builders</span>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Marketing for Builders & Developers</h2>
+                <p class="mt-6 text-lg text-gray-600">
+                Partnering with builders to promote new projects through modern marketing channels and creative campaigns that convert leads into buyers.
+                </p>
+                <ul class="mt-8 space-y-3 text-gray-600">
+                <li>✔️ 360° project marketing with digital promotions and brochures.</li>
+                <li>✔️ Video walkthroughs and open-house management.</li>
+                <li>✔️ Lead generation and brand visibility campaigns.</li>
+                </ul>
+            </div>
+            <div data-aos="fade-left">
+                <img src="https://www.practina.com/wp-content/uploads/2022/09/Social-Media-Marketing-for-Construction.png" alt="Project Marketing" class="rounded-lg shadow-xl w-full object-cover">
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Property Management -->
+        <section class="py-24 sm:py-32 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-last lg:order-first" data-aos="fade-right">
+                <img src="https://cdn-ilbdign.nitrocdn.com/fxdjsfsXPgPuzgFvJkJkQEHiortosecd/assets/images/optimized/rev-ad0e226/kennedyproperty.ie/wp-content/uploads/2024/08/property-investments-in-ireland-1024x683.jpg" alt="Property Management" class="rounded-lg shadow-xl w-full object-cover">
+            </div>
+            <div class="order-first lg:order-last" data-aos="fade-left">
+                <span class="inline-block px-3 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full mb-4">Property Care</span>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Comprehensive Property Management</h2>
+                <p class="mt-6 text-lg text-gray-600">
+                For NRI clients and investors, we provide end-to-end management to ensure your assets stay secure, profitable, and well-maintained.
+                </p>
+                <ul class="mt-8 space-y-3 text-gray-600">
+                <li>✔️ Rent collection, tenant screening, and re-letting support.</li>
+                <li>✔️ Regular maintenance, inspections, and repairs.</li>
+                <li>✔️ Utility and tax management services.</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- 2. Services Details (Buying) -->
+        <section class="py-24 sm:py-32 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Content -->
+                    <div data-aos="fade-right">
+                        <span class="inline-block px-3 py-1 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full mb-4">For Buyers</span>
+                        <h2 class="text-3xl font-bold tracking-tight text-gray-900">Guidance Every Step of the Way</h2>
+                        <p class="mt-6 text-lg text-gray-600">
+                            Buying a home is one of life's biggest milestones. Our dedicated team is here to make the process as smooth and stress-free as possible. We listen to your needs, leverage our deep market knowledge, and negotiate on your behalf to find you the perfect home.
+                        </p>
+                        <ul class="mt-8 space-y-4">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-lg font-medium text-gray-900">Personalized Property Search</h4>
+                                    <p class="text-gray-600">Access to exclusive listings and off-market properties that match your exact criteria.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-lg font-medium text-gray-900">Expert Negotiation</h4>
+                                    <p class="text-gray-600">We work to get you the best possible price and terms, protecting your interests.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-lg font-medium text-gray-900">Seamless Closing</h4>
+                                    <p class="text-gray-600">We coordinate with inspectors, lenders, and lawyers to ensure a smooth closing.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Image -->
+                    <div class="mt-10 lg:mt-0" data-aos="fade-left">
+                        <img src="../images/buyers.jpg" 
+                             onerror="this.src='https://placehold.co/600x500/e0f2fe/0c4a6e?text=Happy+Home+Buyers'"
+                             alt="A couple shaking hands with a real estate agent" 
+                             class="rounded-lg shadow-xl w-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Details (Selling) -->
+        <section class="py-24 sm:py-32 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Image -->
+                    <div class="order-last lg:order-first mt-10 lg:mt-0" data-aos="fade-right">
+                        <img src="../images/marketing.jpg" 
+                             onerror="this.src='https://placehold.co/600x500/dbeafe/1e3a8a?text=Home+for+Sale'"
+                             alt="A beautiful house with a 'For Sale' sign" 
+                             class="rounded-lg shadow-xl w-full object-cover">
+                    </div>
+                    <!-- Content -->
+                    <div class="order-first lg:order-last" data-aos="fade-left">
+                        <span class="inline-block px-3 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full mb-4">For Sellers</span>
+                        <h2 class="text-3xl font-bold tracking-tight text-gray-900">Maximize Your Property's Value</h2>
+                        <p class="mt-6 text-lg text-gray-600">
+                            Selling your home for the best price requires more than just a sign in the yard. We use a comprehensive marketing strategy, professional staging, and data-driven pricing to attract qualified buyers and secure the highest possible return on your investment.
+                        </p>
+                        <ul class="mt-8 space-y-4">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-lg font-medium text-gray-900">Free Home Valuation</h4>
+                                    <p class="text-gray-600">Get a detailed, data-backed comparative market analysis (CMA) to price your home correctly.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-lg font-medium text-gray-900">Targeted Marketing</h4>
+                                    <p class="text-gray-600">Professional photography, virtual tours, and digital campaigns to reach buyers everywhere.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-lg font-medium text-gray-900">Skilled Negotiation</h4>
+                                    <p class="text-gray-600">We manage all offers and counter-offers to ensure you get top dollar for your property.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Call to Action (CTA) -->
+        <section class="bg-blue-600" id="contact">
+            <div class="container mx-auto max-w-7xl py-16 px-4 sm:px-6 lg:py-24 lg:px-8 text-center" data-aos="fade-down">
+                <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                    <span class="block">Ready to make your move?</span>
+                </h2>
+                <p class="mt-4 text-lg leading-6 text-blue-100 max-w-2xl mx-auto">
+                    Let's talk about your real estate goals. Get in touch with our team today for a free, no-obligation consultation.
+                </p>
+
+                 <button onclick="openTourModal()"
+                    class="mt-8 inline-flex items-center justify-center rounded-md border border-transparent bg-white px-8 py-3 text-base font-medium text-blue-700 hover:bg-blue-50 transition-all shadow-md transform hover:scale-105">
+                    Contact Us Today
+                </button> 
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8" data-aos="fade-up" data-aos-duration="1000">
+                <!-- Logo & Info -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-white">Dhiraj Properties</h3>
+                    <p class="mt-4 text-sm">
+                        Your trusted real estate partner in Nagpur, specializing in off-plan investments, land deals, and portfolio building. Transparent service. End-to-end support.
+                    </p>
+                    <p class="mt-4 text-sm">
+                        44P5+3RM, Reshim Bagh,<br>
+                        Nagpur, Maharashtra 440024
+                    </p>
+                </div>
+                
+                <!-- Quick Links (Updated to hash links) -->
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <h4 class="text-lg font-semibold text-white">Quick Links</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="../index.html#properties" class="hover:text-white transition-colors">Properties</a></li>
+                        <li><a href="../index.html#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="../index.html#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="../index.html#team" class="hover:text-white transition-colors">Team</a></li>
+                        <li><a href="../index.html#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div data-aos="fade-up" data-aos-delay="500">
+                    <h4 class="text-lg font-semibold text-white">Contact Info</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><span class="font-medium text-gray-300">Phone:</span> +91 77098 82463 </li>
+                        <li><span class="font-medium text-gray-300">Email:</span> naman.kamble@gmail.com</li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div data-aos="fade-up" data-aos-delay="700">
+                    <h4 class="text-lg font-semibold text-white">Stay Updated</h4>
+                    <p class="mt-4 text-sm text-gray-300">Get the latest listings and market news.</p>
+                    
+                    <form id="newsletterForm" class="mt-4">
+                        <div class="flex">
+                            <input 
+                                type="email" 
+                                id="newsletterEmail" 
+                                name="email" 
+                                placeholder="Your email" 
+                                required 
+                                class="w-full px-4 py-2 rounded-l-md border-gray-700 bg-gray-800 text-white focus:ring-blue-500 focus:border-blue-500"
+                            >
+                            <button 
+                                type="submit" 
+                                id="newsletterSubmitBtn" 
+                                class="bg-blue-600 text-white px-4 rounded-r-md font-medium hover:bg-blue-700 transition-colors"
+                            >
+                                &rarr;
+                            </button>
+                        </div>
+                        <div id="newsletterMessage" class="mt-2 text-sm hidden p-2 rounded"></div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-gray-800 text-center text-sm">
+                <p>&copy; 2025 Dhiraj Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP MODAL -->
+    <div id="tourModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 transform scale-95 transition-all duration-300">
+        <div class="flex justify-between items-center px-6 py-4 border-b">
+            <h3 class="text-2xl font-bold text-gray-900">Get in touch with our team today</h3>
+            <button onclick="closeTourModal()" class="text-gray-400 hover:text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            </button>
+        </div>
+
+        <form id="tourForm" class="px-6 py-6 space-y-5">
+            <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+            <input type="text" id="name" name="name" required
+                class="w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 px-4 py-2.5">
+            </div>
+
+            <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input type="email" id="email" name="email" required
+                class="w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 px-4 py-2.5">
+            </div>
+
+            <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+            <input type="tel" id="phone" name="phone" required
+                class="w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 px-4 py-2.5">
+            </div>
+
+            <div>
+            <label for="date" class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+            <input type="date" id="date" name="date" required
+                class="w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 px-4 py-2.5">
+            </div>
+
+            <div>
+            <label for="time" class="block text-sm font-medium text-gray-700 mb-1">Preferred Time</label>
+            <input type="time" id="time" name="time" required
+                class="w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 px-4 py-2.5">
+            </div>
+
+            <div>
+            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+            <textarea id="message" name="message" rows="3"
+                class="w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 px-4 py-2.5"></textarea>
+            </div>
+
+            <div class="pt-2">
+            <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md transition-all">
+                Submit Request
+            </button>
+            </div>
+        </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- JS for Modal -->
+     <script src="../assets/js/get_in_touch.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

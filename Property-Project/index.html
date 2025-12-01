@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhiraj Properties - Your Trusted Real Estate Partner</title>
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load AOS CSS (Animate On Scroll) -->
+    <!-- <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"> -->
+
+    <!-- Add this in your <head> if not already included -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Configure Tailwind & Inter Font -->
+    <style type="text/tailwindcss">
+        @layer base {
+            html {
+                font-family: 'Inter', sans-serif;
+                /* This is the magic for smooth scrolling! */
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-white font-sans">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-white flex items-center justify-center z-[9999]">
+        <div class="flex flex-col items-center space-y-4">
+            <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-gray-700 font-medium text-lg">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/100 backdrop-blur-md shadow-sm sticky top-0 z-50" data-aos="fade-down"
+        data-aos-duration="800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#home" class="flex-shrink-0 flex items-center">
+                    <img src="assets/img/logo.svg" alt="DPL" class="h-10 w-auto">
+                    <span class="text-2xl font-bold text-blue-900">Dhiraj Properties</span>
+                </a>
+                <!-- Desktop Navigation (Updated to hash links) -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="#home" class="font-medium text-gray-500 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#properties"
+                        class="font-medium text-gray-500 hover:text-blue-600 transition-colors">Properties</a>
+                    <a href="#services"
+                        class="font-medium text-gray-500 hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#about" class="font-medium text-gray-500 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#team" class="font-medium text-gray-500 hover:text-blue-600 transition-colors">Team</a>
+                    <!-- <a href="blogs/blog.html" class="font-medium text-gray-500 hover:text-blue-600 transition-colors">Blog</a> -->
+                    <a href="#contact"
+                        class="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-shadow shadow-sm">
+                        Contact Us
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <span class="sr-only">Open main menu</span>
+                        <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Menu (Dropdown - Updated to hash links) -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Home</a>
+                <a href="#properties"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Properties</a>
+                <a href="#services"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Services</a>
+                <a href="#about"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">About</a>
+                <a href="#team"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Team</a>
+                <!-- <a href="blogs/blog.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Blog</a> -->
+
+                <a href="#contact"
+                    class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-blue-600 hover:bg-blue-700 mt-2">Contact
+                    Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION 1: HOME (Hero) -->
+        <section id="home"
+            class="relative bg-gray-900 text-white min-h-[90vh] flex items-center justify-center py-32 px-4 sm:px-6 lg:px-6">
+
+            <div class="absolute inset-0">
+                <img src="assets/img/Untitled.jpg" alt="Modern city skyline with luxury apartments"
+                    class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/20"></div>
+            </div>
+
+            <div class="relative z-10 text-center max-w-3xl mx-auto" data-aos="fade-down" data-aos-duration="900">
+                <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+                    Find Your Dream Property
+                </h1>
+                <p class="mt-6 text-xl text-gray-200" data-aos="fade-down" data-aos-delay="200">
+                    With Dhiraj Properties, your journey to finding the perfect home is just a click away. Experience,
+                    integrity, and results.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: PROPERTIES (Featured) -->
+        <section id="properties" class="py-24 sm:py-30 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Featured Properties</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-4xl mx-auto">
+                        Discover handpicked listings from our expert agents — each selected for its quality, location,
+                        and long-term value.
+                        Whether you're searching for your dream home or a smart investment opportunity, explore the
+                        finest properties available in the market right now.
+                    </p>
+                </div>
+                <!-- Property Grid -->
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Property Card 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-shadow hover:shadow-xl"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <a href="more_properties/special_property/Spacious_Family_Home.html">
+                            <img src="https://assets-news.housing.com/news/wp-content/uploads/2023/01/24234859/12-Spacious-and-Elegant-Dream-Homes-for-Big-Families.jpg"
+                                onerror="this.src='https://placehold.co/600x400/e2e8f0/4a5568?text=Family+Home+Nagpur'"
+                                alt="Family Home in Nagpur" class="w-full h-56 object-cover">
+                        </a>
+                        <div class="p-6">
+                            <span class="text-2xl font-bold text-blue-600">&#8377;75,00,000</span>
+                            <h3 class="mt-2 text-xl font-semibold text-gray-900 truncate">Spacious Family Home in Pratap
+                                Nagar</h3>
+                            <p class="mt-1 text-gray-500 truncate">Plot No. 12, Pratap Nagar, Nagpur</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-gray-600">
+                                <span class="flex items-center gap-2 text-sm">4 Beds</span>
+                                <span class="flex items-center gap-2 text-sm">3 Baths</span>
+                                <span class="flex items-center gap-2 text-sm">2,100 Sq.Ft</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-shadow hover:shadow-xl"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <a href="#">
+                            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/466378675.jpg?k=47439be8a91e422a1dbef4f02630d6c86f1266a815d7bd8f21b2c5ce0492bcc1&o="
+                                onerror="this.src='https://placehold.co/600x400/e2e8f0/4a5568?text=Luxury+Villa+Nagpur'"
+                                alt="Luxury Villa in Nagpur" class="w-full h-56 object-cover">
+                        </a>
+                        <div class="p-6">
+                            <span class="text-2xl font-bold text-blue-600">&#8377;1,25,00,000</span>
+                            <h3 class="mt-2 text-xl font-semibold text-gray-900 truncate">Luxury Villa in Civil Lines
+                            </h3>
+                            <p class="mt-1 text-gray-500 truncate">45 Residency Road, Civil Lines, Nagpur</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-gray-600">
+                                <span class="flex items-center gap-2 text-sm">5 Beds</span>
+                                <span class="flex items-center gap-2 text-sm">4 Baths</span>
+                                <span class="flex items-center gap-2 text-sm">3,200 Sq.Ft</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-shadow hover:shadow-xl"
+                        data-aos="fade-up" data-aos-delay="400">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                                onerror="this.src='https://placehold.co/600x400/e2e8f0/4a5568?text=Modern+Flat+Nagpur'"
+                                alt="Modern Apartment in Nagpur" class="w-full h-56 object-cover">
+                        </a>
+                        <div class="p-6">
+                            <span class="text-2xl font-bold text-blue-600">&#8377;48,00,000</span>
+                            <h3 class="mt-2 text-xl font-semibold text-gray-900 truncate">Modern Apartment in Manish
+                                Nagar</h3>
+                            <p class="mt-1 text-gray-500 truncate">Sector 5, Manish Nagar, Nagpur</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-gray-600">
+                                <span class="flex items-center gap-2 text-sm">2 Beds</span>
+                                <span class="flex items-center gap-2 text-sm">2 Baths</span>
+                                <span class="flex items-center gap-2 text-sm">1,000 Sq.Ft</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <!-- Action Button for More Listings -->
+                <div class="mt-16 text-center" data-aos="zoom-in" data-aos-delay="200">
+                    <a href="more_properties/more_index.html"
+                        class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-shadow shadow-md transform hover:scale-105">
+                        Load More Properties
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SERVICES -->
+        <section id="services" class="py-24 sm:py-30 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <span
+                        class="inline-block px-3 py-1 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full mb-4">Our
+                        Services</span>
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">What We Offer</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-4xl mx-auto">
+                        A complete suite of real estate services tailored to your unique needs.
+                        From property buying, selling, and renting to investment consulting and legal assistance —
+                        we provide end-to-end support designed to make your real estate journey seamless, transparent,
+                        and successful.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service 1: Buying -->
+                    <div class="text-center p-8 bg-gray-50 rounded-lg shadow-lg transform transition-transform hover:scale-105"
+                        data-aos="zoom-in" data-aos-delay="100">
+                        <div
+                            class="flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-6">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6-4a1 1 0 001-1v-1a1 1 0 10-2 0v1a1 1 0 001 1zm5 0a1 1 0 001-1v-1a1 1 0 10-2 0v1a1 1 0 001 1z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Property Buying</h3>
+                        <p class="mt-2 text-gray-600">
+                            We help you find your dream home. Our agents provide expert advice, market analysis, and
+                            negotiation skills to ensure you get the best deal.
+                        </p>
+                        <div class="mt-4">
+                            <a href="services/special_services/Property_Buying_Services.html"
+                                class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center transition duration-150">
+                                Explore Buying Services
+                                <svg class="ml-1 w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Selling -->
+                    <div class="text-center p-8 bg-gray-50 rounded-lg shadow-lg transform transition-transform hover:scale-105"
+                        data-aos="zoom-in" data-aos-delay="300">
+                        <div
+                            class="flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-6">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Property Selling</h3>
+                        <p class="mt-2 text-gray-600">
+                            Maximize your home's value. We use strategic marketing, professional staging, and a vast
+                            network to sell your property fast and at the right price.
+                        </p>
+                        <div class="mt-4">
+                            <a href="services/special_services/Property_Selling_Services.html"
+                                class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center transition duration-150">
+                                Explore Selling Services
+                                <svg class="ml-1 w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Investment -->
+                    <div class="text-center p-8 bg-gray-50 rounded-lg shadow-lg transform transition-transform hover:scale-105"
+                        data-aos="zoom-in" data-aos-delay="500">
+                        <div
+                            class="flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-6">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Property Valuation</h3>
+                        <p class="mt-2 text-gray-600">
+                            Build your portfolio with confidence. We identify high-growth opportunities and provide
+                            data-driven insights for residential and commercial investments.
+                        </p>
+                        <div class="mt-4">
+                            <a href="services/special_services/Property_Market_Value.html"
+                                class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center transition duration-150">
+                                Request Valuation
+                                <svg class="ml-1 w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Action Button for More Listings -->
+                <div class="mt-16 text-center" data-aos="zoom-in" data-aos-delay="200">
+                    <a href="services/index_service.html"
+                        class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-shadow shadow-md transform hover:scale-105">
+                        Find More What We Offer
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ABOUT -->
+        <section id="about" class="py-24 sm:py-30 bg-gray-50">
+            <!-- Our Story -->
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Content -->
+                    <div data-aos="fade-right" data-aos-duration="1000">
+                        <span
+                            class="inline-block px-3 py-1 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full mb-4">Our
+                            Story</span>
+                        <h2 class="text-3xl font-bold tracking-tight text-gray-900">Connecting Dreams with Reality</h2>
+                        <p class="mt-6 text-lg text-gray-600">
+                            Founded over a decade ago by <strong>Dhiraj Gajbhije</strong>, <strong>Dhiraj
+                                Properties</strong> began with a simple mission — to provide an honest, transparent, and
+                            client-focused real estate experience. We recognized the need for an agency that valued
+                            long-term relationships over short-term transactions, and that’s how our journey began.
+                        </p>
+                        <p class="mt-4 text-lg text-gray-600">
+                            Today, we are a trusted name in the real estate industry, known for our deep local
+                            expertise, personalized service, and unwavering commitment to integrity. Whether it’s buying
+                            your first home, investing in a dream property, or finding the perfect commercial space, we
+                            guide our clients through every step with clarity and confidence.
+                        </p>
+                        <p class="mt-4 text-lg text-gray-600">
+                            Over the years, we’ve built strong relationships with builders, investors, and homeowners
+                            across the region — ensuring our clients always have access to the best opportunities in the
+                            market. Our focus is not just on property, but on people — their aspirations, their trust,
+                            and their future.
+                        </p>
+                        <p class="mt-4 text-lg text-gray-600">
+                            At <strong>Dhiraj Properties</strong>, every deal we make is driven by a promise — to turn
+                            your real estate dreams into reality, through professionalism, dedication, and care. We
+                            don’t just sell properties; we build lifelong partnerships.
+                        </p>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="mt-10 lg:mt-1" data-aos="fade-left" data-aos-duration="1000">
+                        <!-- <img src="https://assets.entrepreneur.com/content/3x2/2000/20151215195453-business-leader-group-front-leadership-team-professionals-businesspeople.jpeg"  -->
+                        <img src="assets/img/about2.png"
+                            onerror="this.src='https://placehold.co/600x500/e0f2fe/0c4a6e?text=Dhiraj+Properties+Team'"
+                            alt="A group of real estate agents" class="rounded-lg shadow-xl w-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="bg-blue-600 text-white mt-24">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center" data-aos="fade-up"
+                        data-aos-duration="1000">
+                        <div data-aos="fade-up" data-aos-delay="100">
+                            <span class="text-4xl font-bold">8+</span>
+                            <p class="mt-2 text-lg text-blue-100">Years of Experience</p>
+                        </div>
+                        <div data-aos="fade-up" data-aos-delay="300">
+                            <span class="text-4xl font-bold">300+</span>
+                            <p class="mt-2 text-lg text-blue-100">Happy Clients</p>
+                        </div>
+                        <div data-aos="fade-up" data-aos-delay="500">
+                            <span class="text-4xl font-bold">&#8377;50Cr+</span>
+                            <p class="mt-2 text-lg text-blue-100">In Properties Sold</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Our Values -->
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+                <div class="text-center" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900">Our Core Values</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-4xl mx-auto">
+                        These principles guide every decision we make and every interaction we have.
+                        They define who we are, how we work, and what our clients can always expect from us — honesty,
+                        professionalism, and a commitment to excellence in everything we do.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Value 1: Integrity -->
+                    <div class="text-center p-8 bg-white rounded-lg shadow-lg" data-aos="flip-up" data-aos-delay="100">
+                        <h3 class="text-xl font-semibold text-gray-900">Integrity</h3>
+                        <p class="mt-2 text-gray-600">
+                            We operate with 100% transparency and uphold the highest ethical standards in everything we
+                            do.
+                            Every recommendation we make is backed by facts, fairness, and honesty.
+                            From property evaluations to negotiations, we ensure that every decision builds long-term
+                            trust and credibility with our clients.
+                        </p>
+                    </div>
+
+                    <!-- Value 2: Expertise -->
+                    <div class="text-center p-8 bg-white rounded-lg shadow-lg" data-aos="flip-up" data-aos-delay="300">
+                        <h3 class="text-xl font-semibold text-gray-900">Expertise</h3>
+                        <p class="mt-2 text-gray-600">
+                            Our agents are seasoned professionals with in-depth knowledge of the real estate market,
+                            neighborhood trends, and investment opportunities.
+                            We combine local insights with data-driven analysis to provide guidance that empowers our
+                            clients to make confident, informed decisions every step of the way.
+                        </p>
+                    </div>
+
+                    <!-- Value 3: Client-First -->
+                    <div class="text-center p-8 bg-white rounded-lg shadow-lg" data-aos="flip-up" data-aos-delay="500">
+                        <h3 class="text-xl font-semibold text-gray-900">Client-First</h3>
+                        <p class="mt-2 text-gray-600">
+                            Your goals define our success. We take the time to understand your preferences, needs, and
+                            priorities to deliver tailor-made solutions that truly fit you.
+                            Whether you’re buying your first home or investing in property, we put your satisfaction and
+                            peace of mind at the center of every transaction.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: TEAM -->
+        <section id="team" class="py-24 sm:py-30 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <span
+                        class="inline-block px-3 py-1 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full mb-4">Our
+                        Experts</span>
+                    <h2 class="text-4xl font-bold text-gray-900 tracking-tight">
+                        Meet Our Professional Team
+                    </h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+                        We are a group of passionate, knowledgeable, and dedicated professionals committed to achieving
+                        your real estate goals.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Team Member 1: Founder -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden text-center transition-transform transform hover:scale-105"
+                        data-aos="zoom-in-up" data-aos-delay="100">
+                        <img src="assets/img/Admin.png"
+                            onerror="this.src='https://placehold.co/400x400/dbeafe/1e3a8a?text=Dhiraj+Gajbhiye'"
+                            alt="Portrait of Dhiraj Kumar" class="w-full h-80 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900">Dhiraj Gajbhiye</h3>
+                            <p class="text-blue-600 font-medium">Founder & Principal Leader</p>
+                            <p class="mt-4 text-gray-600 text-sm">
+                                With over 20 years of experience, Dhiraj leads the team with a passion for integrity and
+                                unmatched local market knowledge.
+                            </p>
+                            <!-- <div class="mt-6 flex justify-center space-x-6">
+                                <a href="https://facebook.com/" target="_blank" class="text-gray-400 hover:text-blue-600 text-2xl transition-colors transform hover:scale-110">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="https://instagram.com/" target="_blank" class="text-gray-400 hover:text-pink-500 text-2xl transition-colors transform hover:scale-110">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            </div> -->
+
+                        </div>
+                    </div>
+
+                    <!-- Team Member 2: Agent -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden text-center transition-transform transform hover:scale-105"
+                        data-aos="zoom-in-up" data-aos-delay="300">
+                        <img src="https://img.freepik.com/free-photo/business-success-people-concept-handsome-stylish-businessman-suit-stand-office-enjoying-view-from-window-smiling-pleased_176420-15933.jpg?semt=ais_hybrid&w=740&q=80"
+                            onerror="this.src='https://placehold.co/400x400/dbeafe/1e3a8a?text=Naman+Kamble'"
+                            alt="Portrait of Naman Kamble" class="w-full h-80 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900">Naman Kamble</h3>
+                            <p class="text-blue-600 font-medium">Senior Listing Leader</p>
+                            <p class="mt-4 text-gray-600 text-sm">
+                                Naman specializes in getting sellers the top market value for their homes through expert
+                                staging and strategic marketing.
+                            </p>
+                            <!-- <div class="mt-6 flex justify-center space-x-6">
+                                <a href="https://facebook.com/" target="_blank" class="text-gray-400 hover:text-blue-600 text-2xl transition-colors transform hover:scale-110">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="https://instagram.com/" target="_blank" class="text-gray-400 hover:text-pink-500 text-2xl transition-colors transform hover:scale-110">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3: Agent -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden text-center transition-transform transform hover:scale-105"
+                        data-aos="zoom-in-up" data-aos-delay="500">
+                        <img src="https://st2.depositphotos.com/6672578/9743/i/450/depositphotos_97431594-stock-photo-businessman-smiling-confidently-at-camera.jpg"
+                            onerror="this.src='https://placehold.co/400x400/dbeafe/1e3a8a?text=Mithilesh+Gondane'"
+                            alt="Portrait of Mike Chen" class="w-full h-80 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900">Mithilesh Gondane</h3>
+                            <p class="text-blue-600 font-medium">Buyer's Specialist</p>
+                            <p class="mt-4 text-gray-600 text-sm">
+                                Mithilesh is a master negotiator and an expert in the local neighborhoods, dedicated to
+                                finding first-time buyers their perfect start.
+                            </p>
+                            <!-- <div class="mt-6 flex justify-center space-x-6">                                
+                                <a href="https://facebook.com/" target="_blank" class="text-gray-400 hover:text-blue-600 text-2xl transition-colors transform hover:scale-110">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="https://instagram.com/" target="_blank" class="text-gray-400 hover:text-pink-500 text-2xl transition-colors transform hover:scale-110">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            </div> -->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-24 sm:py-32 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center" data-aos="fade-up">
+                    <span
+                        class="inline-block px-3 py-1 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full mb-4">Our
+                        Clients</span>
+                    <h2 class="text-4xl font-bold text-gray-900 tracking-tight">
+                        What Our Clients Say
+                    </h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+                        Every client we serve becomes a part of our story. Their happiness, comfort, and trust motivate
+                        us to keep improving every day.
+                    </p>
+                </div>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="flex text-yellow-400 mb-4">
+                            <!-- Star Icons -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                        </div>
+                        <blockquote class="text-gray-600 italic">
+                            "Dhiraj and his team made the home-buying process so easy. They listened to our needs and
+                            found us the perfect home within our budget. Highly recommend!"
+                        </blockquote>
+                        <footer class="mt-6">
+                            <p class="font-semibold text-gray-900">Kunal & Rina L.</p>
+                            <p class="text-sm text-gray-500">New Homeowners</p>
+                        </footer>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="flex text-yellow-400 mb-4">
+                            <!-- Star Icons -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <!-- ... (repeat 4 more times) ... -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                        </div>
+                        <blockquote class="text-gray-600 italic">
+                            "Selling our home with Dhiraj Properties was a seamless experience. They handled everything
+                            professionally and got us a price above our expectations."
+                        </blockquote>
+                        <footer class="mt-6">
+                            <p class="font-semibold text-gray-900">Ramteke B.</p>
+                            <p class="text-sm text-gray-500">Home Seller</p>
+                        </footer>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg md:col-span-2 lg:col-span-1">
+                        <div class="flex text-yellow-400 mb-4">
+                            <!-- Star Icons -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <!-- ... (repeat 4 more times) ... -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                        </div>
+                        <blockquote class="text-gray-600 italic">
+                            "A truly professional and dedicated team. We are so grateful for their help in finding our
+                            family's forever home. Thank you, Dhiraj Properties!"
+                        </blockquote>
+                        <footer class="mt-6">
+                            <p class="font-semibold text-gray-900">The Gajbhije Family</p>
+                            <p class="text-sm text-gray-500">Happy Clients</p>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECTION: CONTACT -->
+    <section id="contact" class="py-24 sm:py-30 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Get in Touch</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+                    Have questions? Ready to start your search? Send us a message and we'll get back to you right away.
+                </p>
+            </div>
+
+            <div class="mt-16 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 bg-white p-8 rounded-lg shadow-xl"
+                data-aos="fade-up" data-aos-delay="200">
+
+                <form id="contactForm" class="space-y-6" novalidate>
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="name" name="name"
+                            class="mt-1 block w-full px-4 py-3 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <p id="nameError" class="text-red-500 text-sm mt-1 hidden">Please enter your full name.</p>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" name="email"
+                            class="mt-1 block w-full px-4 py-3 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <p id="emailError" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email address.
+                        </p>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
+                        <input type="tel" id="phone" name="phone"
+                            class="mt-1 block w-full px-4 py-3 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <p id="phoneError" class="text-red-500 text-sm mt-1 hidden">Please enter a Phone Number.</p>
+                        <p id="phoneDigitError" class="text-red-500 text-sm mt-1 hidden">Please enter a valid 10-digit
+                            phone
+                            number.</p>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="4"
+                            class="mt-1 block w-full px-4 py-3 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                        <p id="messageError" class="text-red-500 text-sm mt-1 hidden">Please enter your
+                            message.</p>
+                    </div>
+
+                    <!-- <div id="formMessage" class="text-center p-3 rounded-md hidden" role="alert"></div>  -->
+
+                    <div>
+                        <button type="submit" id="submitButton"
+                            class="w-full inline-flex items-center justify-center rounded-md border border-transparent bg-blue-600 px-8 py-3 text-base font-medium text-white hover:bg-blue-700 transition-all shadow-md transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+
+                <div id="successPopup"
+                    class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden">
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center max-w-sm">
+                        <h3 id="popupTitle" class="text-2xl font-semibold text-green-600">Thank You!</h3>
+                        <p id="popupText" class="mt-3 text-gray-700">Your request has been successfully submitted.</p>
+                        <button onclick="closeGlobalPopup()"
+                            class="mt-5 px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">OK</button>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900">Our Office</h3>
+                        <p class="mt-2 text-gray-600">
+                            Reshimbagh Sq,<br>
+                            Nagpur, Maharashtra, India
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900">Contact Details</h3>
+                        <ul class="mt-2 space-y-1 text-gray-600">
+                            <li><strong>Phone:</strong> +91 77098 82463</li>
+                            <li><strong>Email:</strong> n.kamble@gmail.com</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900">Office Hours</h3>
+                        <ul class="mt-2 space-y-1 text-gray-600">
+                            <li>Monday - Friday: 9am - 6pm</li>
+                            <li>Saturday: 10am - 4pm</li>
+                            <li>Sunday: By Appointment</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119106.84883626353!2d79.05583569805904!3d21.161048450143896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c120a28f78d3%3A0xc6c4f9836798a722!2sReshimbagh%2C%20Nagpur%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1634567890123!5m2!1sen!2sin"
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" class="w-full h-64 rounded-lg shadow-md">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8" data-aos="fade-up" data-aos-duration="1000">
+                <!-- Logo & Info -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-white">Dhiraj Properties</h3>
+                    <p class="mt-4 text-sm">
+                        Your trusted real estate partner in Nagpur, specializing in off-plan investments, land deals,
+                        and portfolio building. Transparent service. End-to-end support.
+                    </p>
+                    <p class="mt-4 text-sm">
+                        44P5+3RM, Reshim Bagh,<br>
+                        Nagpur, Maharashtra 440024
+                    </p>
+                </div>
+
+                <!-- Quick Links (Updated to hash links) -->
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <h4 class="text-lg font-semibold text-white">Quick Links</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#properties" class="hover:text-white transition-colors">Properties</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#team" class="hover:text-white transition-colors">Team</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div data-aos="fade-up" data-aos-delay="500">
+                    <h4 class="text-lg font-semibold text-white">Contact Info</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><span class="font-medium text-gray-300">Phone:</span> +91 77098 82463 </li>
+                        <li><span class="font-medium text-gray-300">Email:</span> naman.kamble@gmail.com</li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div data-aos="fade-up" data-aos-delay="700">
+                    <h4 class="text-lg font-semibold text-white">Stay Updated</h4>
+                    <p class="mt-4 text-sm text-gray-300">Get the latest listings and market news.</p>
+
+                    <form id="newsletterForm" class="mt-4">
+                        <div class="flex">
+                            <input type="email" id="newsletterEmail" name="email" placeholder="Your email" required
+                                class="w-full px-4 py-2 rounded-l-md border-gray-700 bg-gray-800 text-white focus:ring-blue-500 focus:border-blue-500">
+                            <button type="submit" id="newsletterSubmitBtn"
+                                class="bg-blue-600 text-white px-4 rounded-r-md font-medium hover:bg-blue-700 transition-colors">
+                                &rarr;
+                            </button>
+                        </div>
+                        <div id="newsletterMessage" class="mt-2 text-sm hidden p-2 rounded"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-gray-800 text-center text-sm">
+                <p>&copy; 2025 Dhiraj Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load AOS JavaScript -->
+    <script>
+        AOS.init();
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./api/contact.js"></script>
+
+    <!-- Contact -->
+    <script src="assets/js/main.js"></script>
+    </style>
+</body>
+
+</html>
